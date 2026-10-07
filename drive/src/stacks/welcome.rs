@@ -9,5 +9,15 @@ pub fn welcome_stack() -> Stack {
 
     let wlc = Label::builder().label("Welcome to Drive");
 
+    // widget vec
+    let mut widgets: Vec<Widget> = Vec::new();
+
+    stack.add(&wlc);
+
+    // add widgets to window
+    for widget in widgets.iter_mut() {
+        window.set_child(Some(widget));
+    }
+
     return stack;
 }
