@@ -1,2 +1,3 @@
 [workspace]
-members = ["drive", "pipeline"]
+resolver = "3"
+members = ["drive", "drive-core", "drive-tui", "pipeline"]

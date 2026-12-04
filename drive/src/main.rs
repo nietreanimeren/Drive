@@ -1,9 +1,9 @@
 use gtk::{
-    Align::Center,
-    Application, ApplicationWindow, Widget,
+    Align::{Center, End},
+    Application, ApplicationWindow, Orientation, Widget,
     gio::prelude::{ApplicationExt, ApplicationExtManual},
     glib::{self},
-    prelude::{ButtonExt, GtkWindowExt},
+    prelude::{BoxExt, ButtonExt, Cast, GtkWindowExt, WidgetExt},
 };
 
 use crate::components::{Button::drive_btn, StackSwitcher::driveStackSwitcher};
@@ -21,33 +21,29 @@ fn main() -> glib::ExitCode {
 }
 
 fn build_ui(app: &Application) {
+    let mut widgets: Vec<Widget> = Vec::new();
     let window = ApplicationWindow::builder()
         .application(app)
         .title("Drive")
         .build();
 
-    let button = drive_btn(
-        "Play".to_string(),
-        100,
-        75,
-        20,
-        Center,
-        Center,
-        &mut widgets,
-    );
+    let mut welcome = stacks::welcome::welcome_stack();
+    let _settings_switcher = driveStackSwitcher(100, 32, 6, &mut welcome, &mut widgets);
 
-    let settings_switcher = driveStackSwitcher(
-        100,
-        75,
-        20,
-        &mut stacks::welcome::welcome_stack(),
-        &mut widgets,
-    );
-    settings_switcher.set_stack(Some(&stacks::welcome::welcome_stack()));
+    welcome.set_vexpand(true);
+    widgets.push(welcome.clone().upcast());
+
+    let button = drive_btn("Play".to_string(), 100, 50, 20, End, Center, &mut widgets);
 
     button.connect_clicked(|button| {
         button.set_label("Now Playing:");
     });
+
+    let layout = gtk::Box::new(Orientation::Vertical, 0);
+    for widget in &widgets {
+        layout.append(widget);
+    }
+    window.set_child(Some(&layout));
 
     window.present();
 }

@@ -1,4 +1,4 @@
-use gtk::{Stack, StackSwitcher, glib::object::Cast};
+use gtk::{glib::object::Cast, Stack, StackSwitcher};
 
 pub struct drive_stack_switcher<'a> {
     width: i32,

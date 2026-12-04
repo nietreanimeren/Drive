@@ -1,23 +1,14 @@
-use gtk::{FilterMatch::Some, Label, Stack};
-
-#[warn(dead_code)]
-#[allow(unused)]
+use gtk::{Label, Stack};
 
 pub fn welcome_stack() -> Stack {
     let stack = Stack::new();
     stack.set_transition_type(gtk::StackTransitionType::SlideRight); // customize this later
 
-    let wlc = Label::builder().label("Welcome to Drive");
+    let wlc = Label::builder().label("Welcome to Drive").build();
+    stack.add_titled(&wlc, Some("Home"), "Home");
 
-    // widget vec
-    let mut widgets: Vec<Widget> = Vec::new();
+    let settings = Label::builder().label("Settings").build();
+    stack.add_titled(&settings, Some("settings"), "Settings");
 
-    stack.add(&wlc);
-
-    // add widgets to window
-    for widget in widgets.iter_mut() {
-        window.set_child(Some(widget));
-    }
-
-    return stack;
+    stack
 }
